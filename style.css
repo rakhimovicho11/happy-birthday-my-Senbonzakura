@@ -1,0 +1,811 @@
+/* =======================================================
+   RESET
+======================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    font-family:"Poppins",sans-serif;
+
+    color:#fff;
+
+    background:#050816;
+
+}
+
+/* =======================================================
+   BACKGROUND
+======================================================= */
+
+body{
+
+    background:
+    radial-gradient(circle at top,
+    #334d92 0%,
+    #1b2754 30%,
+    #0c1430 60%,
+    #050816 100%);
+
+}
+
+/* =======================================================
+   STARS
+======================================================= */
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:1;
+
+    overflow:hidden;
+
+}
+
+.star{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:#ffffff;
+
+    box-shadow:
+
+        0 0 8px white,
+
+        0 0 18px rgba(255,255,255,.8);
+
+    animation:
+
+        twinkle infinite ease-in-out;
+
+}
+
+@keyframes twinkle{
+
+0%,100%{
+
+opacity:.25;
+
+transform:scale(.8);
+
+}
+
+50%{
+
+opacity:1;
+
+transform:scale(1.4);
+
+}
+
+}
+
+/* =======================================================
+   METEORS
+======================================================= */
+
+#meteors{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:2;
+
+    pointer-events:none;
+
+}
+
+/* =======================================================
+   OVERLAY
+======================================================= */
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:3;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        transparent 15%,
+
+        rgba(0,0,0,.2) 70%,
+
+        rgba(0,0,0,.55)
+
+    );
+
+}
+
+/* =======================================================
+   SCREENS
+======================================================= */
+
+.screen{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+
+        opacity .8s ease,
+
+        visibility .8s ease;
+
+    z-index:10;
+
+}
+
+.screen.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+/* =======================================================
+   INTRO
+======================================================= */
+
+#intro{
+
+    flex-direction:column;
+
+}
+
+.intro-content{
+
+    text-align:center;
+
+    z-index:20;
+
+    animation:fadeUp 2s ease;
+
+}
+
+.intro-content h3{
+
+    font-size:18px;
+
+    letter-spacing:10px;
+
+    text-transform:uppercase;
+
+    opacity:.7;
+
+    margin-bottom:20px;
+
+}
+
+.intro-content h1{
+
+    font-family:"Cinzel",serif;
+
+    font-size:82px;
+
+    text-shadow:
+
+        0 0 20px white,
+
+        0 0 40px #88a5ff,
+
+        0 0 80px #7d65ff;
+
+}
+
+.intro-content p{
+
+    margin-top:15px;
+
+    font-size:22px;
+
+    letter-spacing:6px;
+
+    opacity:.8;
+
+    margin-bottom:60px;
+
+}
+
+/* =======================================================
+   BUTTON
+======================================================= */
+
+button{
+
+    padding:18px 55px;
+
+    border:none;
+
+    border-radius:60px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:18px;
+
+    font-family:"Poppins",sans-serif;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(15px);
+
+    transition:.35s;
+
+}
+
+button:hover{
+
+    transform:
+
+        translateY(-5px)
+
+        scale(1.05);
+
+    background:rgba(255,255,255,.2);
+
+    box-shadow:
+
+        0 0 20px rgba(255,255,255,.3),
+
+        0 0 40px rgba(120,150,255,.4);
+
+}
+
+/* =======================================================
+   WRIOTHESLEY
+======================================================= */
+
+.rizli{
+
+    position:absolute;
+
+    bottom:0;
+
+    right:40px;
+
+    width:250px;
+
+    z-index:15;
+
+    animation:float 4s ease-in-out infinite;
+
+    filter:
+
+        drop-shadow(0 0 30px rgba(255,255,255,.25));
+
+}
+
+/* =======================================================
+   CARD
+======================================================= */
+
+.card{
+
+    width:650px;
+
+    min-height:520px;
+
+    padding:50px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+
+        0 0 35px rgba(0,0,0,.4),
+
+        0 0 80px rgba(80,120,255,.08);
+
+    text-align:center;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.file-header{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:25px;
+
+    font-size:13px;
+
+    letter-spacing:2px;
+
+    opacity:.65;
+
+}
+
+.card img{
+
+    width:180px;
+
+    margin-bottom:25px;
+
+}
+
+.card h2{
+
+    font-family:"Cinzel",serif;
+
+    font-size:42px;
+
+    margin-bottom:25px;
+
+}
+
+.card p{
+
+    line-height:1.8;
+
+    opacity:.9;
+
+}
+/* =======================================================
+   QUIZ
+======================================================= */
+
+.question-top{
+
+    width:100%;
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+}
+
+#questionCounter{
+
+    font-size:14px;
+
+    letter-spacing:4px;
+
+    opacity:.7;
+
+}
+
+#questionTitle{
+
+    margin-bottom:35px;
+
+}
+
+#answers{
+
+    width:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.answer{
+
+    width:100%;
+
+    padding:18px;
+
+    margin:0;
+
+    border:none;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:17px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s;
+
+}
+
+.answer:hover{
+
+    background:rgba(255,255,255,.16);
+
+    transform:translateY(-3px);
+
+    box-shadow:
+
+    0 0 20px rgba(120,150,255,.2);
+
+}
+
+#hint{
+
+    margin-top:25px;
+
+    color:#ffd96a;
+
+    min-height:25px;
+
+}
+
+/* =======================================================
+   CAKE
+======================================================= */
+
+.cake{
+
+    width:260px;
+
+    margin:35px 0;
+
+    transition:.35s;
+
+}
+
+.cake:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* =======================================================
+   LETTER
+======================================================= */
+
+.letter{
+
+    max-width:750px;
+
+    line-height:2;
+
+    font-size:18px;
+
+}
+
+/* =======================================================
+   MEMORIES
+======================================================= */
+
+.gallery{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    margin:50px 0;
+
+}
+
+.photo{
+
+    transition:.35s;
+
+}
+
+.photo img{
+
+    width:220px;
+
+    border-radius:18px;
+
+    box-shadow:
+
+    0 15px 35px rgba(0,0,0,.4);
+
+}
+
+.photo:hover{
+
+    transform:
+
+    translateY(-10px)
+
+    rotate(-3deg);
+
+}
+
+/* =======================================================
+   FINAL
+======================================================= */
+
+.final-content{
+
+    text-align:center;
+
+    z-index:20;
+
+}
+
+.final-content img{
+
+    width:230px;
+
+    margin-bottom:30px;
+
+}
+
+.final-content h1{
+
+    font-family:"Cinzel",serif;
+
+    font-size:68px;
+
+    margin-bottom:25px;
+
+    text-shadow:
+
+    0 0 20px white,
+
+    0 0 50px #7d65ff;
+
+}
+
+.final-content p{
+
+    font-size:22px;
+
+    opacity:.85;
+
+}
+
+/* =======================================================
+   ACHIEVEMENT
+======================================================= */
+
+#achievement{
+
+    position:fixed;
+
+    top:30px;
+
+    right:-350px;
+
+    width:300px;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    background:rgba(25,35,70,.95);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+
+    0 0 30px rgba(0,0,0,.4);
+
+    transition:.6s;
+
+    z-index:999;
+
+}
+
+#achievement span{
+
+    color:#ffd96a;
+
+    font-weight:600;
+
+}
+
+#achievement p{
+
+    margin-top:8px;
+
+}
+
+/* =======================================================
+   COMET
+======================================================= */
+
+.comet{
+
+    position:fixed;
+
+    width:180px;
+
+    height:2px;
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    white,
+
+    transparent);
+
+    box-shadow:
+
+    0 0 15px white;
+
+    transform:rotate(-35deg);
+
+    z-index:2;
+
+    animation:shootingStar 1.8s linear forwards;
+
+}
+
+@keyframes shootingStar{
+
+    from{
+
+        transform:
+
+        translate(0,0)
+
+        rotate(-35deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+
+        translate(-800px,800px)
+
+        rotate(-35deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* =======================================================
+   ANIMATIONS
+======================================================= */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes float{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+}
+
+/* =======================================================
+   RESPONSIVE
+======================================================= */
+
+@media(max-width:900px){
+
+.intro-content h1{
+
+font-size:54px;
+
+}
+
+.intro-content p{
+
+font-size:18px;
+
+}
+
+.card{
+
+width:92%;
+
+padding:35px;
+
+}
+
+.rizli{
+
+width:170px;
+
+right:10px;
+
+}
+
+.gallery{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.photo img{
+
+width:260px;
+
+}
+
+}
